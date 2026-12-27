@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 4: Khám phá vẻ đẹp văn chương — Trò chơi Ngữ văn 9</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:18px/1.45 "Segoe UI",Arial,sans-serif;color:#fdf6e3;
+ background:radial-gradient(circle at 88% 8%,#ffe9a8 0 34px,rgba(255,233,168,.25) 35px 60px,transparent 61px),linear-gradient(#2a1a10,#5a3a20);
+ background-attachment:fixed}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
+header .sp{flex:1}
+h1{font-size:clamp(26px,5vw,40px);margin:10px 0 4px}
+h2{font-size:clamp(20px,3.6vw,27px);margin:14px 0 8px}
+.sub{opacity:.8;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid rgba(255,255,255,.22);border-radius:14px;
+ background:rgba(0,0,0,.28);padding:11px 16px;text-align:left}
+button:hover:not(:disabled){border-color:#ffd166}
+button:disabled{cursor:default}
+.pill{border-radius:99px;padding:6px 14px}
+.main{background:#ffd166;color:#2a1d00;border-color:#ffd166;font-weight:700;text-align:center}
+.list{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.big{font-size:20px;font-weight:600}
+.small{display:block;font-size:15px;opacity:.75;font-weight:400}
+.ok{background:rgba(60,180,110,.45)!important;border-color:#7be0a3!important}
+.no{background:rgba(200,60,60,.5)!important;border-color:#ff9a9a!important}
+.sel{border-color:#ffd166!important;background:rgba(255,209,102,.22)}
+.done{opacity:.55}
+input{font:inherit;border-radius:12px;border:0;padding:11px 14px;width:min(360px,100%)}
+.lan{min-height:40px;margin-top:16px;font-size:28px;letter-spacing:6px;border-top:2px dashed rgba(255,255,255,.2);padding-top:8px}
+.note{min-height:1.5em;font-weight:600;margin:10px 0}
+.time{height:10px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden}
+.time i{display:block;height:100%;background:#ffd166}
+.score{font-size:72px;font-weight:800;color:#ffd166;margin:6px 0}
+.center{text-align:center}
+@media(max-width:1100px){body{background:linear-gradient(#2a1a10,#5a3a20);background-attachment:fixed}}
+@media(max-width:560px){body{font-size:16px}.two{gap:6px}.two button{padding:9px 8px;font-size:15px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const DATA={"file": "Bai4_VeDepVanChuong", "so": 4, "ten": "Khám phá vẻ đẹp văn chương", "mau": ["#2a1a10", "#5a3a20"], "vb": [{"ten": "“Người con gái Nam Xương” – một bi kịch của con người", "tacgia": "Nguyễn Đăng Na", "trang": "89–92", "ten1": "Đường đi của lập luận", "order": ["Giới thiệu truyện và niềm thương cảm của người đời với Vũ Thị Thiết", "Bi kịch Vũ Nương: làm trọn bổn phận mà ngày sum họp lại là ngày lìa xa", "Phân tích tính ghen tuông của Trương Sinh và chi tiết chiếc bóng", "Bàn phần lỗi của nàng và cái kết kì ảo của nhà văn nhân đạo", "Khẳng định Nguyễn Dữ đã vượt công thức, viết về bi kịch muôn thuở"], "pairs": [["Chiếc bóng", "chi tiết vừa thắt nút vừa mở nút"], ["Trương Sinh", "người đa nghi, cả ghen"], ["Bé Đản", "đứa trẻ ngây thơ, tin lời mẹ"], ["Cảnh hội ngộ", "ảo ảnh đoàn tụ chóng tan"], ["Lí lẽ", "cách người viết giải thích ý kiến"], ["Bằng chứng", "chi tiết, lời văn lấy từ tác phẩm"]], "quiz": [["Văn bản thuộc loại nào?", "Nghị luận về tác phẩm văn học", "Truyện truyền kì", "Thơ trữ tình", "Bản tin", "Bài viết phân tích một truyện."], ["Luận đề của văn bản là gì?", "Truyện là một bi kịch của con người", "Truyện ca ngợi chiến tranh", "Truyện dạy cách nuôi con", "Truyện tả cảnh sông nước", "Nhan đề nêu rõ luận đề."], ["Theo tác giả, vì sao bi kịch có phần do Vũ Nương?", "Biết chồng đa nghi mà vẫn trỏ bóng bảo là cha con", "Vì nàng bỏ nhà đi", "Vì nàng không chăm mẹ", "Vì nàng ham giàu", "Trò đùa ấy vô tình gieo mầm nghi ngờ."], ["Nét độc đáo của Nguyễn Dữ được nhấn mạnh là gì?", "Dùng chiếc bóng và lời trẻ thơ đẩy truyện tới đỉnh điểm", "Tả cảnh đánh trận", "Dùng nhiều thơ Đường", "Kể theo lối nhật kí", "Chi tiết nhỏ mà quyết định cả câu chuyện."], ["Theo tác giả, Vũ Nương là hình tượng thế nào?", "Người đàn bà bình thường như bao người vợ, người mẹ", "Một nữ tướng", "Một nàng tiên từ đầu", "Một nhân vật phản diện", "Ý ở phần kết của bài."], ["Lời trích nguyên văn trong bài nghị luận được đặt trong gì?", "Dấu ngoặc kép", "Dấu ngoặc đơn", "Dấu gạch chéo", "Không cần dấu", "Đó là cách dẫn trực tiếp."]]}, {"ten": "Từ “Thằng quỷ nhỏ” nghĩ về một tác phẩm viết cho thiếu nhi", "tacgia": "Trần Văn Toàn", "trang": "95–99", "ten1": "Đường đi của lập luận", "order": ["Giải thích nhan đề và ngoại hình khác thường của Quỳnh", "Phân tích thái độ của các bạn khiến Quỳnh lạc loài", "Bàn về chuẩn mực của cộng đồng khi đánh giá nhân dạng", "Nêu phẩm chất cần có: giúp trẻ tôn trọng sự khác biệt", "Không nên biến nhân vật thành hoàn hảo", "Cần viết cho trẻ từ cái nhìn người lớn sâu sắc, từng trải"], "pairs": [["Quỳnh", "cậu bé bị gọi là “thằng quỷ nhỏ”"], ["Nga", "cô bạn biết Quỳnh có tâm hồn đáng quý"], ["Khải", "chàng học sinh đẹp trai, học giỏi"], ["Hạnh", "cô lớp trưởng luôn đúng mực"], ["Chữ “quỷ”", "chỉ sự kì dị trong nhân dạng"], ["Nhân dạng", "đặc điểm bề ngoài để nhận ra một người"]], "quiz": [["Thằng quỷ nhỏ là truyện của ai?", "Nguyễn Nhật Ánh", "Tô Hoài", "Trần Văn Toàn", "Bảo Ninh", "Trần Văn Toàn là người viết bài nghị luận về truyện."], ["Quỳnh có đặc điểm ngoại hình nào?", "Hai tai to và chiếc mũi to, đỏ", "Tóc bạc trắng", "Mắt một màu xanh", "Người cao lớn khác thường", "Vì thế cậu bị đặt biệt danh."], ["Vì sao Quỳnh trở thành người lạc loài?", "Ngoại hình khác chuẩn mực của số đông", "Vì học kém", "Vì hay gây gổ", "Vì mới chuyển trường", "Chuẩn mực cộng đồng chi phối cách nhìn."], ["Theo tác giả, văn học thiếu nhi nên giúp trẻ điều gì?", "Tôn trọng những tồn tại khác biệt", "Chế giễu cái lạ", "Ai cũng phải giống nhau", "Chỉ biết vâng lời", "Đó là phẩm chất được nhấn mạnh."], ["Tác giả nghĩ gì về nhân vật hoàn hảo?", "Không nên biến nhân vật thành hoàn hảo", "Nhân vật phải hoàn hảo", "Chỉ cần nhân vật đẹp", "Không cần nhân vật", "Nhân vật trong truyện đều có chỗ chưa hoàn thiện."], ["Bài viết thuộc loại nào?", "Nghị luận văn học", "Truyện ngắn", "Bi kịch", "Thơ", "Bài viết bàn luận từ một tác phẩm."]]}, {"ten": "Ngày xưa", "tacgia": "Vũ Cao", "trang": "102", "ten1": "Lời ru của mẹ", "order": ["Mẹ ru cháu bằng mấy câu Kiều", "Người con nói cháu còn nhỏ, làm sao hiểu", "Mẹ chẳng trả lời, ôm cháu ru tiếp", "Cháu ngon giấc, đôi má tròn đầy", "Mẹ bâng khuâng nói thương phận cô Kiều"], "pairs": [["Vũ Cao", "nhà thơ quê Nam Định"], ["Núi Đôi", "bài thơ tiêu biểu của Vũ Cao"], ["Truyện Kiều", "tác phẩm được đem vào lời ru"], ["Lục bát", "thể thơ của bài Ngày xưa"], ["Lời ru", "con đường đưa thơ đến đời sau"], ["Người tiếp nhận", "người đọc, người nghe tác phẩm"]], "quiz": [["Bà ru cháu bằng gì?", "Những câu Kiều", "Bài hát mới", "Truyện cổ tích", "Bài vè", "“Thường là ru mấy câu Kiều cháu nghe.”"], ["Bài thơ viết theo thể nào?", "Lục bát", "Tự do", "Song thất lục bát", "Ngũ ngôn", "Cặp câu 6 và 8 tiếng."], ["Người bà bâng khuâng vì điều gì?", "Thương phận cô Kiều ngày xưa", "Nhớ chợ quê", "Lo mùa màng", "Giận cháu quấy", "Câu kết của bài thơ."], ["Bài thơ gợi điều gì về Truyện Kiều?", "Sức sống bền lâu trong lòng người dân", "Chỉ có người học rộng mới đọc", "Đã bị lãng quên", "Chỉ dùng để thi cử", "Kiều đi vào lời ru hằng ngày."], ["Người tiếp nhận có vai trò gì?", "Góp phần làm phong phú ý nghĩa tác phẩm", "Không liên quan", "Chỉ chép lại", "Làm mất giá trị", "Ý trong phần Tri thức ngữ văn."], ["Cách dẫn lời thơ Kiều trong bài là gì?", "Dẫn trực tiếp, đặt trong ngoặc kép", "Dẫn gián tiếp", "Tóm tắt", "Dịch nghĩa", "Câu thơ được giữ nguyên văn."]]}]};
+const $app=document.getElementById('app');
+let team='',sound=true,ac=null,timer=null,lit=0,total=0;
+const h=(tag,props={},...kids)=>{const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(props)){if(k==='on')e.onclick=v;else if(k==='class')e.className=v;else e.setAttribute(k,v)}
+  e.append(...kids.filter(x=>x!==null&&x!==undefined));return e};
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mix=a=>{let b=shuffle(a);if(a.length>1&&b.every((x,i)=>x===a[i]))b.push(b.shift());return b};
+function beep(freqs){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();
+  freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}}
+const good=()=>beep([523,659,784]),bad=()=>beep([220,165]);
+
+function screen(back,...kids){
+  clearInterval(timer);
+  const s=h('button',{class:'pill',on:()=>{sound=!sound;s.textContent=sound?'🔊 Âm thanh: bật':'🔇 Âm thanh: tắt'}},sound?'🔊 Âm thanh: bật':'🔇 Âm thanh: tắt');
+  const head=h('header',{},back?h('button',{class:'pill',on:back},'← Quay lại'):null,h('span',{class:'sp'}),team?h('span',{},'Đội: '+team):null,s);
+  $app.replaceChildren(head,...kids);scrollTo(0,0)}
+
+function home(){
+  const inp=h('input',{placeholder:'Tên đội, ví dụ: Tổ 1 (không bắt buộc)',maxlength:'30'});inp.value=team;
+  inp.oninput=()=>team=inp.value.trim();
+  screen(null,h('p',{class:'sub'},'Ngữ văn 9, tập 1 · Bài '+DATA.so),h('h1',{},DATA.ten),
+    h('p',{class:'sub'},'Mỗi câu đúng thắp thêm một đèn lồng.'),inp,h('h2',{},'Chọn văn bản'),
+    h('div',{class:'list'},...DATA.vb.map(v=>h('button',{class:'big',on:()=>levels(v)},v.ten,h('span',{class:'small'},v.tacgia+' · SGK trang '+v.trang)))))}
+
+function levels(v){
+  const L=[[v.ten1,'Xếp theo đúng thứ tự',()=>order(v)],['Ghép đôi','Nối thẻ với lời giải thích',()=>match(v)],['Hỏi nhanh','Trắc nghiệm, mỗi câu 20 giây',()=>quiz(v)]];
+  screen(home,h('h1',{},v.ten),h('p',{class:'sub'},v.tacgia),h('div',{class:'list'},...L.map(([t,d,f],i)=>h('button',{class:'big',on:f},'Màn '+(i+1)+': '+t,h('span',{class:'small'},d)))))}
+
+function frame(v,title,help,n,...kids){
+  lit=0;total=n;
+  const lan=h('div',{class:'lan','aria-label':'Đèn đã thắp'});
+  screen(()=>levels(v),h('h2',{},title),h('p',{class:'sub'},help),...kids,lan);
+  return ()=>{lit++;lan.textContent+='🏮'}}
+
+function finish(v,again){
+  const msg=lit===total?'Tuyệt vời! Trọn vẹn tất cả đèn!':lit>=total*.6?'Rất tốt! Đèn đã sáng gần hết!':'Đọc lại văn bản rồi thử lần nữa nhé!';
+  screen(()=>levels(v),h('div',{class:'center'},h('h2',{},v.ten),h('p',{},(team?'Đội '+team+' ':'Bạn ')+'đã thắp được'),h('div',{class:'score'},lit+'/'+total),h('h2',{},msg),
+    h('button',{class:'main',on:again},'Chơi lại'),' ',h('button',{on:()=>levels(v)},'Chọn màn khác')))}
+
+const nextBtn=(label,fn)=>{const b=h('button',{class:'main',on:fn},label);setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:'smooth'}),60);return b};
+
+function order(v){
+  const slots=h('div',{class:'list'}),pool=h('div',{class:'list'}),note=h('div',{class:'note'});
+  let at=0,miss=false;
+  const add=frame(v,v.ten1,'Bấm lần lượt các thẻ theo đúng thứ tự.',v.order.length,slots,note,pool);
+  mix(v.order).forEach(t=>{const b=h('button',{},t);b.onclick=()=>{
+    if(t===v.order[at]){good();if(!miss)add();note.textContent=miss?'Đúng rồi, nhưng bước này đã chọn sai nên không thắp đèn.':'Đúng rồi!';
+      miss=false;at++;b.remove();pool.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));slots.append(h('button',{class:'ok',disabled:''},at+'. '+t));
+      if(at===v.order.length)pool.append(nextBtn('Xem kết quả',()=>finish(v,()=>order(v))))}
+    else{miss=true;bad();b.classList.add('no');note.textContent='Chưa đúng, hãy thử thẻ khác nhé!'}};pool.append(b)})}
+
+function match(v){
+  const L=h('div',{class:'list'}),R=h('div',{class:'list'}),note=h('div',{class:'note'}),after=h('div',{});
+  let pick=null,n=0;const missed=new Set();
+  const add=frame(v,'Ghép đôi','Bấm một thẻ bên trái, rồi bấm lời giải thích đúng bên phải.',v.pairs.length,h('div',{class:'two'},L,R),note,after);
+  mix(v.pairs).forEach(p=>{const b=h('button',{},p[0]);b.onclick=()=>{L.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=[p,b]};L.append(b)});
+  mix(v.pairs).forEach(p=>{const b=h('button',{},p[1]);b.onclick=()=>{
+    if(!pick){note.textContent='Chọn một thẻ bên trái trước.';return}
+    if(pick[0]===p){good();if(!missed.has(p))add();for(const x of[b,pick[1]]){x.classList.remove('sel','no');x.classList.add('ok','done');x.disabled=true}
+      R.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));pick=null;note.textContent='Đúng rồi!';
+      if(++n===v.pairs.length)after.append(nextBtn('Xem kết quả',()=>finish(v,()=>match(v))))}
+    else{missed.add(pick[0]);bad();b.classList.add('no');note.textContent='Chưa khớp, thử lại nhé!'}};R.append(b)})}
+
+function quiz(v){
+  const list=shuffle(v.quiz);let i=0;
+  const bar=h('i'),sec=h('span'),qh=h('h2'),opts=h('div',{class:'list'}),fb=h('div',{class:'note'});
+  const add=frame(v,'Hỏi nhanh','Mỗi câu 20 giây.',list.length,sec,h('div',{class:'time'},bar),qh,opts,fb);
+  function show(){
+    const q=list[i],ans=q[1];let left=20;
+    qh.textContent=(i+1)+'/'+list.length+'. '+q[0];fb.replaceChildren();sec.textContent='⏱ 20 giây';bar.style.width='100%';
+    const end=chosen=>{clearInterval(timer);
+      [...opts.children].forEach(b=>{b.disabled=true;if(b.dataset.v===ans)b.classList.add('ok');else if(b===chosen)b.classList.add('no')});
+      const ok=chosen&&chosen.dataset.v===ans;if(ok){good();add()}else bad();
+      fb.append(h('p',{},(ok?'Đúng! ':chosen?'Chưa đúng. ':'Hết giờ. ')+q[5]),nextBtn(i+1<list.length?'Câu tiếp theo':'Xem kết quả',()=>{i++;i<list.length?show():finish(v,()=>quiz(v))}))};
+    opts.replaceChildren(...shuffle(q.slice(1,5)).map((o,k)=>{const b=h('button',{},'ABCD'[k]+'. '+o);b.dataset.v=o;b.onclick=()=>end(b);return b}));
+    clearInterval(timer);timer=setInterval(()=>{left--;sec.textContent='⏱ '+left+' giây';bar.style.width=left*5+'%';if(left<=0)end(null)},1000);
+    scrollTo(0,0)}
+  show()}
+
+home();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 5: Đối diện với nỗi đau — Trò chơi Ngữ văn 9</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:18px/1.45 "Segoe UI",Arial,sans-serif;color:#fdf6e3;
+ background:radial-gradient(circle at 88% 8%,#ffe9a8 0 34px,rgba(255,233,168,.25) 35px 60px,transparent 61px),linear-gradient(#2b0f14,#5c1f2b);
+ background-attachment:fixed}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
+header .sp{flex:1}
+h1{font-size:clamp(26px,5vw,40px);margin:10px 0 4px}
+h2{font-size:clamp(20px,3.6vw,27px);margin:14px 0 8px}
+.sub{opacity:.8;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid rgba(255,255,255,.22);border-radius:14px;
+ background:rgba(0,0,0,.28);padding:11px 16px;text-align:left}
+button:hover:not(:disabled){border-color:#ffd166}
+button:disabled{cursor:default}
+.pill{border-radius:99px;padding:6px 14px}
+.main{background:#ffd166;color:#2a1d00;border-color:#ffd166;font-weight:700;text-align:center}
+.list{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.big{font-size:20px;font-weight:600}
+.small{display:block;font-size:15px;opacity:.75;font-weight:400}
+.ok{background:rgba(60,180,110,.45)!important;border-color:#7be0a3!important}
+.no{background:rgba(200,60,60,.5)!important;border-color:#ff9a9a!important}
+.sel{border-color:#ffd166!important;background:rgba(255,209,102,.22)}
+.done{opacity:.55}
+input{font:inherit;border-radius:12px;border:0;padding:11px 14px;width:min(360px,100%)}
+.lan{min-height:40px;margin-top:16px;font-size:28px;letter-spacing:6px;border-top:2px dashed rgba(255,255,255,.2);padding-top:8px}
+.note{min-height:1.5em;font-weight:600;margin:10px 0}
+.time{height:10px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden}
+.time i{display:block;height:100%;background:#ffd166}
+.score{font-size:72px;font-weight:800;color:#ffd166;margin:6px 0}
+.center{text-align:center}
+@media(max-width:1100px){body{background:linear-gradient(#2b0f14,#5c1f2b);background-attachment:fixed}}
+@media(max-width:560px){body{font-size:16px}.two{gap:6px}.two button{padding:9px 8px;font-size:15px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const DATA={"file": "Bai5_DoiDienNoiDau", "so": 5, "ten": "Đối diện với nỗi đau", "mau": ["#2b0f14", "#5c1f2b"], "vb": [{"ten": "Rô-mê-ô và Giu-li-ét", "tacgia": "Uy-li-am Sếch-xpia", "trang": "118–120", "ten1": "Toàn cảnh vở kịch", "order": ["Rô-mê-ô gặp và yêu Giu-li-ét ở đêm hội nhà Ca-piu-lét", "Đêm ấy, hai người thổ lộ tình yêu trong khu vườn", "Tu sĩ Lâu-rân làm phép cưới bí mật", "Rô-mê-ô giết Ti-bân nên bị đi đày", "Giu-li-ét uống thuốc ngủ để tránh cưới Pa-rít", "Đôi bạn trẻ cùng chết, hai dòng họ xoá mối thù"], "pairs": [["Môn-ta-ghiu", "dòng họ của Rô-mê-ô"], ["Ca-piu-lét", "dòng họ của Giu-li-ét"], ["Vê-rô-na", "thành phố diễn ra câu chuyện"], ["Lâu-rân", "tu sĩ giúp đôi bạn trẻ"], ["Pa-rít", "người cầu hôn Giu-li-ét"], ["Ti-bân", "anh họ Giu-li-ét, chết vì gươm Rô-mê-ô"]], "quiz": [["Đoạn trích thuộc thể loại nào?", "Bi kịch", "Hài kịch", "Truyện ngắn", "Sử thi", "Xung đột kết thúc bằng cái chết của nhân vật."], ["Đoạn trích nằm ở đâu trong vở kịch?", "Hồi thứ hai, cảnh II", "Hồi thứ nhất, cảnh I", "Hồi cuối", "Lời mở màn", "Bối cảnh: vườn nhà Ca-piu-lét."], ["Điều gì ngăn cách hai người?", "Mối thù giữa hai dòng họ", "Khoảng cách giàu nghèo", "Chiến tranh giữa hai nước", "Tuổi tác", "“Chỉ có tên họ chàng là thù địch của em thôi.”"], ["Rô-mê-ô vượt tường bằng gì, theo lời chàng?", "Đôi cánh của tình yêu", "Một chiếc thang", "Ngựa", "Sự giúp đỡ của lính gác", "Lời thoại giàu chất thơ."], ["Giu-li-ét đem hình ảnh nào để nói tên chỉ là tên?", "Bông hồng gọi tên khác vẫn thơm", "Dòng sông đổi tên vẫn chảy", "Ngôi sao đổi tên vẫn sáng", "Con chim đổi tên vẫn hót", "Cái quý là con người, không phải dòng họ."], ["Lời in nghiêng như “Rô-mê-ô ra” dùng để làm gì?", "Chỉ dẫn sân khấu", "Lời nhân vật nói", "Lời bình của người dịch", "Tên tác phẩm", "Kịch gồm lời thoại và chỉ dẫn sân khấu."]]}, {"ten": "Lơ Xít", "tacgia": "Coóc-nây", "trang": "123–126", "ten1": "Danh dự và tình yêu", "order": ["Cha của Rô-đri-gơ bị cha của Si-men xúc phạm", "Rô-đri-gơ nhận lời cha, đấu kiếm để rửa nhục", "Cha của Si-men bị giết", "Rô-đri-gơ đến xin Si-men tự tay kết liễu đời mình", "Rô-đri-gơ ra trận, đánh thắng quân giặc", "Nhà vua mở lối cho đôi trẻ nên duyên"], "pairs": [["Rô-đri-gơ", "chàng trai phải chọn giữa tình và hiếu"], ["Si-men", "cô gái đòi công lí cho cha"], ["Đông Goóc-ma-xơ", "cha của Si-men"], ["Đông Đi-e-gơ", "cha của Rô-đri-gơ"], ["Đông Xăng-sơ", "hiệp sĩ đấu kiếm thay Si-men"], ["Coóc-nây", "nhà viết kịch người Pháp"]], "quiz": [["Xung đột chính trong đoạn trích là gì?", "Giữa danh dự gia đình và tình yêu", "Giữa giàu và nghèo", "Giữa thầy và trò", "Giữa người và thiên nhiên", "Cả hai nhân vật đều bị giằng xé."], ["Rô-đri-gơ đưa kiếm và xin Si-men điều gì?", "Giết mình để trả thù cho cha nàng", "Cùng bỏ trốn", "Tha cho cha chàng", "Cưới ngay", "Chàng sẵn sàng đền mạng."], ["Vì sao Si-men không trách chàng đê tiện?", "Vì chàng làm theo bổn phận giữ danh dự", "Vì nàng không thương cha", "Vì chàng vô tình", "Vì vua ra lệnh", "Nàng hiểu và cũng phải làm tròn bổn phận."], ["Si-men muốn làm gì để xứng với người yêu?", "Giữ danh dự, đòi trả thù cho cha", "Quên mối thù", "Đi thật xa", "Tự tay đâm chàng ngay", "“Em cũng thế… Là giữ gìn danh dự, trả thù cha.”"], ["Nhân vật bi kịch thường thế nào?", "Phẩm chất cao cả, đối mặt lựa chọn nghiệt ngã", "Tầm thường, buồn cười", "Không có xung đột", "Luôn gặp may", "Theo phần Tri thức ngữ văn."], ["Lời thoại trong đoạn trích chủ yếu ở dạng nào?", "Thơ", "Văn xuôi báo chí", "Tranh vẽ", "Thư tay", "Lời thoại bằng thơ, giàu tính hùng biện."]]}, {"ten": "Bí ẩn của làn nước", "tacgia": "Bảo Ninh", "trang": "128–129", "ten1": "Đêm lũ", "order": ["Bom làm vỡ đê đúng đỉnh lũ", "Nhân vật “tôi” từ điếm canh chạy về tìm vợ con", "Gia đình trôi theo mái nhà rồi được kéo lên cây đa", "Cành đa gãy, vợ con rơi xuống nước", "“Tôi” lao xuống, cứu được một đứa bé", "Anh chết lặng khi biết đứa bé là con gái", "Anh giữ kín bí mật, nuôi con khôn lớn"], "pairs": [["Ngôi kể", "ngôi thứ nhất, xưng “tôi”"], ["Rằm tháng Bảy", "đêm xảy ra trận lũ"], ["Cây đa", "nơi nhiều người bám vào tránh lũ"], ["Điếm canh", "nhà nhỏ để canh giữ đê"], ["Dòng sông", "nơi duy nhất biết bí mật"], ["Bảo Ninh", "nhà văn quê Quảng Bình"]], "quiz": [["Truyện được kể theo ngôi thứ mấy?", "Ngôi thứ nhất", "Ngôi thứ ba", "Ngôi thứ hai", "Không có người kể", "Người kể xưng “tôi”."], ["Vì sao “tôi” chết lặng?", "Đứa bé anh cứu không phải con trai mình", "Đứa bé không khóc", "Anh bị thương", "Mất nhà", "Con anh là con trai, đứa bé là con gái."], ["Cả làng nghĩ gì về cô con gái?", "Là con đẻ của anh, được cứu từ lũ", "Là con nuôi", "Là cháu họ", "Không ai biết có cô", "Bí mật ấy không ai hay."], ["Hình ảnh “làn nước” gợi điều gì?", "Nơi cất giữ mất mát và bí mật không nguôi", "Niềm vui mùa hè", "Sự giàu có", "Con đường buôn bán", "Gắn với nhan đề tác phẩm."], ["Việc anh cứu và nuôi đứa bé cho thấy điều gì?", "Tình người giữa mất mát đau thương", "Sự toan tính", "Sự vô tâm", "Ham danh tiếng", "Anh mang nỗi đau mà vẫn yêu thương."], ["Bối cảnh chiến tranh được gợi qua chi tiết nào?", "Bom Mỹ và máy bay phá đê", "Cây đa đầu làng", "Trời tạnh mưa", "Đứa bé ngủ", "Loạt bom làm tan đoạn đê."]]}]};
+const $app=document.getElementById('app');
+let team='',sound=true,ac=null,timer=null,lit=0,total=0;
+const h=(tag,props={},...kids)=>{const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(props)){if(k==='on')e.onclick=v;else if(k==='class')e.className=v;else e.setAttribute(k,v)}
+  e.append(...kids.filter(x=>x!==null&&x!==undefined));return e};
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mix=a=>{let b=shuffle(a);if(a.length>1&&b.every((x,i)=>x===a[i]))b.push(b.shift());return b};
+function beep(freqs){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();
+  freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}}
+const good=()=>beep([523,659,784]),bad=()=>beep([220,165]);
+
+function screen(back,...kids){
+  clearInterval(timer);
+  const s=h('button',{class:'pill',on:()=>{sound=!sound;s.textContent=sound?'🔊 Âm thanh: bật':'🔇 Âm thanh: tắt'}},sound?'🔊 Âm thanh: bật':'🔇 Âm thanh: tắt');
+  const head=h('header',{},back?h('button',{class:'pill',on:back},'← Quay lại'):null,h('span',{class:'sp'}),team?h('span',{},'Đội: '+team):null,s);
+  $app.replaceChildren(head,...kids);scrollTo(0,0)}
+
+function home(){
+  const inp=h('input',{placeholder:'Tên đội, ví dụ: Tổ 1 (không bắt buộc)',maxlength:'30'});inp.value=team;
+  inp.oninput=()=>team=inp.value.trim();
+  screen(null,h('p',{class:'sub'},'Ngữ văn 9, tập 1 · Bài '+DATA.so),h('h1',{},DATA.ten),
+    h('p',{class:'sub'},'Mỗi câu đúng thắp thêm một đèn lồng.'),inp,h('h2',{},'Chọn văn bản'),
+    h('div',{class:'list'},...DATA.vb.map(v=>h('button',{class:'big',on:()=>levels(v)},v.ten,h('span',{class:'small'},v.tacgia+' · SGK trang '+v.trang)))))}
+
+function levels(v){
+  const L=[[v.ten1,'Xếp theo đúng thứ tự',()=>order(v)],['Ghép đôi','Nối thẻ với lời giải thích',()=>match(v)],['Hỏi nhanh','Trắc nghiệm, mỗi câu 20 giây',()=>quiz(v)]];
+  screen(home,h('h1',{},v.ten),h('p',{class:'sub'},v.tacgia),h('div',{class:'list'},...L.map(([t,d,f],i)=>h('button',{class:'big',on:f},'Màn '+(i+1)+': '+t,h('span',{class:'small'},d)))))}
+
+function frame(v,title,help,n,...kids){
+  lit=0;total=n;
+  const lan=h('div',{class:'lan','aria-label':'Đèn đã thắp'});
+  screen(()=>levels(v),h('h2',{},title),h('p',{class:'sub'},help),...kids,lan);
+  return ()=>{lit++;lan.textContent+='🏮'}}
+
+function finish(v,again){
+  const msg=lit===total?'Tuyệt vời! Trọn vẹn tất cả đèn!':lit>=total*.6?'Rất tốt! Đèn đã sáng gần hết!':'Đọc lại văn bản rồi thử lần nữa nhé!';
+  screen(()=>levels(v),h('div',{class:'center'},h('h2',{},v.ten),h('p',{},(team?'Đội '+team+' ':'Bạn ')+'đã thắp được'),h('div',{class:'score'},lit+'/'+total),h('h2',{},msg),
+    h('button',{class:'main',on:again},'Chơi lại'),' ',h('button',{on:()=>levels(v)},'Chọn màn khác')))}
+
+const nextBtn=(label,fn)=>{const b=h('button',{class:'main',on:fn},label);setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:'smooth'}),60);return b};
+
+function order(v){
+  const slots=h('div',{class:'list'}),pool=h('div',{class:'list'}),note=h('div',{class:'note'});
+  let at=0,miss=false;
+  const add=frame(v,v.ten1,'Bấm lần lượt các thẻ theo đúng thứ tự.',v.order.length,slots,note,pool);
+  mix(v.order).forEach(t=>{const b=h('button',{},t);b.onclick=()=>{
+    if(t===v.order[at]){good();if(!miss)add();note.textContent=miss?'Đúng rồi, nhưng bước này đã chọn sai nên không thắp đèn.':'Đúng rồi!';
+      miss=false;at++;b.remove();pool.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));slots.append(h('button',{class:'ok',disabled:''},at+'. '+t));
+      if(at===v.order.length)pool.append(nextBtn('Xem kết quả',()=>finish(v,()=>order(v))))}
+    else{miss=true;bad();b.classList.add('no');note.textContent='Chưa đúng, hãy thử thẻ khác nhé!'}};pool.append(b)})}
+
+function match(v){
+  const L=h('div',{class:'list'}),R=h('div',{class:'list'}),note=h('div',{class:'note'}),after=h('div',{});
+  let pick=null,n=0;const missed=new Set();
+  const add=frame(v,'Ghép đôi','Bấm một thẻ bên trái, rồi bấm lời giải thích đúng bên phải.',v.pairs.length,h('div',{class:'two'},L,R),note,after);
+  mix(v.pairs).forEach(p=>{const b=h('button',{},p[0]);b.onclick=()=>{L.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=[p,b]};L.append(b)});
+  mix(v.pairs).forEach(p=>{const b=h('button',{},p[1]);b.onclick=()=>{
+    if(!pick){note.textContent='Chọn một thẻ bên trái trước.';return}
+    if(pick[0]===p){good();if(!missed.has(p))add();for(const x of[b,pick[1]]){x.classList.remove('sel','no');x.classList.add('ok','done');x.disabled=true}
+      R.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));pick=null;note.textContent='Đúng rồi!';
+      if(++n===v.pairs.length)after.append(nextBtn('Xem kết quả',()=>finish(v,()=>match(v))))}
+    else{missed.add(pick[0]);bad();b.classList.add('no');note.textContent='Chưa khớp, thử lại nhé!'}};R.append(b)})}
+
+function quiz(v){
+  const list=shuffle(v.quiz);let i=0;
+  const bar=h('i'),sec=h('span'),qh=h('h2'),opts=h('div',{class:'list'}),fb=h('div',{class:'note'});
+  const add=frame(v,'Hỏi nhanh','Mỗi câu 20 giây.',list.length,sec,h('div',{class:'time'},bar),qh,opts,fb);
+  function show(){
+    const q=list[i],ans=q[1];let left=20;
+    qh.textContent=(i+1)+'/'+list.length+'. '+q[0];fb.replaceChildren();sec.textContent='⏱ 20 giây';bar.style.width='100%';
+    const end=chosen=>{clearInterval(timer);
+      [...opts.children].forEach(b=>{b.disabled=true;if(b.dataset.v===ans)b.classList.add('ok');else if(b===chosen)b.classList.add('no')});
+      const ok=chosen&&chosen.dataset.v===ans;if(ok){good();add()}else bad();
+      fb.append(h('p',{},(ok?'Đúng! ':chosen?'Chưa đúng. ':'Hết giờ. ')+q[5]),nextBtn(i+1<list.length?'Câu tiếp theo':'Xem kết quả',()=>{i++;i<list.length?show():finish(v,()=>quiz(v))}))};
+    opts.replaceChildren(...shuffle(q.slice(1,5)).map((o,k)=>{const b=h('button',{},'ABCD'[k]+'. '+o);b.dataset.v=o;b.onclick=()=>end(b);return b}));
+    clearInterval(timer);timer=setInterval(()=>{left--;sec.textContent='⏱ '+left+' giây';bar.style.width=left*5+'%';if(left<=0)end(null)},1000);
+    scrollTo(0,0)}
+  show()}
+
+home();
+</script>
+</body>
+</html>

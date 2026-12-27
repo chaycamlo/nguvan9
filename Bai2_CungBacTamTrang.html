@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 2: Những cung bậc tâm trạng — Trò chơi Ngữ văn 9</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:18px/1.45 "Segoe UI",Arial,sans-serif;color:#fdf6e3;
+ background:radial-gradient(circle at 88% 8%,#ffe9a8 0 34px,rgba(255,233,168,.25) 35px 60px,transparent 61px),linear-gradient(#231433,#4a2a63);
+ background-attachment:fixed}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
+header .sp{flex:1}
+h1{font-size:clamp(26px,5vw,40px);margin:10px 0 4px}
+h2{font-size:clamp(20px,3.6vw,27px);margin:14px 0 8px}
+.sub{opacity:.8;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid rgba(255,255,255,.22);border-radius:14px;
+ background:rgba(0,0,0,.28);padding:11px 16px;text-align:left}
+button:hover:not(:disabled){border-color:#ffd166}
+button:disabled{cursor:default}
+.pill{border-radius:99px;padding:6px 14px}
+.main{background:#ffd166;color:#2a1d00;border-color:#ffd166;font-weight:700;text-align:center}
+.list{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.big{font-size:20px;font-weight:600}
+.small{display:block;font-size:15px;opacity:.75;font-weight:400}
+.ok{background:rgba(60,180,110,.45)!important;border-color:#7be0a3!important}
+.no{background:rgba(200,60,60,.5)!important;border-color:#ff9a9a!important}
+.sel{border-color:#ffd166!important;background:rgba(255,209,102,.22)}
+.done{opacity:.55}
+input{font:inherit;border-radius:12px;border:0;padding:11px 14px;width:min(360px,100%)}
+.lan{min-height:40px;margin-top:16px;font-size:28px;letter-spacing:6px;border-top:2px dashed rgba(255,255,255,.2);padding-top:8px}
+.note{min-height:1.5em;font-weight:600;margin:10px 0}
+.time{height:10px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden}
+.time i{display:block;height:100%;background:#ffd166}
+.score{font-size:72px;font-weight:800;color:#ffd166;margin:6px 0}
+.center{text-align:center}
+@media(max-width:1100px){body{background:linear-gradient(#231433,#4a2a63);background-attachment:fixed}}
+@media(max-width:560px){body{font-size:16px}.two{gap:6px}.two button{padding:9px 8px;font-size:15px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const DATA={"file": "Bai2_CungBacTamTrang", "so": 2, "ten": "Những cung bậc tâm trạng", "mau": ["#231433", "#4a2a63"], "vb": [{"ten": "Nỗi niềm chinh phụ", "tacgia": "Đặng Trần Côn – Đoàn Thị Điểm (?)", "trang": "41–43", "ten1": "Theo bước người đi", "order": ["Tiếng nhạc ngựa lần chen tiếng trống,", "Quân trước đã gần ngoài doanh Liễu,", "Chàng thì đi cõi xa mưa gió,", "Chốn Hàm Kinh chàng còn ngoảnh lại,", "Cùng trông lại mà cùng chẳng thấy,", "Lòng chàng ý thiếp ai sầu hơn ai?"], "pairs": [["Chinh phụ", "người phụ nữ có chồng ra trận"], ["Hà lương", "cầu bắc qua sông, nơi chia tay"], ["Đặng Trần Côn", "tác giả nguyên tác chữ Hán"], ["Đoàn Thị Điểm", "nữ sĩ được cho là người dịch"], ["Liễu dương", "hình ảnh gợi sự chia li"], ["Ngàn dâu xanh ngắt", "không gian mênh mông gợi nỗi sầu"]], "quiz": [["Đoạn trích viết theo thể thơ nào?", "Song thất lục bát", "Lục bát", "Thất ngôn bát cú", "Thơ tự do", "Hai câu 7 tiếng rồi đến câu 6 và câu 8."], ["Một khổ song thất lục bát điển hình gồm số tiếng nào?", "7 – 7 – 6 – 8", "6 – 8 – 6 – 8", "7 – 7 – 7 – 7", "5 – 5 – 6 – 8", "Cặp song thất đi với cặp lục bát."], ["Nguyên tác Chinh phụ ngâm viết bằng chữ gì?", "Chữ Hán", "Chữ Nôm", "Chữ quốc ngữ", "Chữ Pháp", "Bản diễn Nôm là bản dịch từ nguyên tác chữ Hán."], ["Đoạn trích diễn tả nội dung gì?", "Nỗi lưu luyến, sầu nhớ khi chia li", "Niềm vui thắng trận", "Cảnh lao động ngày mùa", "Lời chúc thọ", "Tâm trạng người vợ tiễn chồng ra trận."], ["“Chàng thì đi… / Thiếp thì về…” dùng cách nói gì nổi bật?", "Đối lập hai phía người đi, kẻ ở", "So sánh ngang bằng", "Nói quá", "Nói giảm", "Cấu trúc đối làm rõ sự chia cách."], ["Câu kết “ai sầu hơn ai?” có tác dụng gì?", "Nhấn sâu nỗi sầu của cả hai người", "Hỏi để được trả lời", "Trách chồng", "Kể số người ra trận", "Đó là câu hỏi tu từ."]]}, {"ten": "Tiếng đàn mưa", "tacgia": "Bích Khê", "trang": "46–47", "ten1": "Mưa rơi theo khổ", "order": ["Mưa hoa rụng, mưa hoa xuân rụng.", "Lầu mưa xuống, thềm lan mưa xuống,", "Đầm mưa xuống, nẻo đồi mưa xuống.", "Rơi hoa hết mưa còn rả rích,", "Mưa trong ý khách muôn hàng lệ rơi."], "pairs": [["Thềm lan", "thềm nhà (cách nói tao nhã)"], ["Nội", "cánh đồng"], ["Bóng dương tà", "mặt trời lúc sắp lặn"], ["Khách tha hương", "người đang ở xa quê"], ["Tinh hoa", "tập thơ có bài Tiếng đàn mưa"], ["Bích Khê", "nhà thơ quê Quảng Ngãi"]], "quiz": [["Âm thanh mưa được ví với gì?", "Tiếng đàn", "Tiếng trống", "Tiếng chuông", "Tiếng sấm", "“Nước non rả rích giọng đàn mưa xuân.”"], ["Từ nào lặp lại nhiều nhất trong bài?", "mưa", "gió", "trăng", "sông", "Điệp từ tạo nhịp như tiếng mưa rơi."], ["Bài thơ viết theo thể nào?", "Song thất lục bát", "Lục bát", "Ngũ ngôn", "Tự do", "Mỗi khổ có hai câu 7, câu 6 và câu 8."], ["Bích Khê thuộc phong trào thơ nào?", "Thơ mới", "Thơ Đường thời Lý", "Thơ kháng chiến chống Mỹ", "Thơ dân gian", "Phong trào Thơ mới 1932 – 1945."], ["Tâm trạng nổi bật của “khách” là gì?", "Buồn nhớ quê nơi đất khách", "Hân hoan chiến thắng", "Giận dữ", "Dửng dưng", "Mưa gợi nỗi lòng người tha hương."], ["Điệp vần, điệp thanh trong bài tạo hiệu quả gì?", "Tăng tính nhạc cho câu thơ", "Làm câu thơ khô khan", "Chỉ để đủ chữ", "Làm mất nhịp", "Nghe câu thơ như nghe tiếng mưa."]]}, {"ten": "Một thể thơ độc đáo của người Việt", "tacgia": "Dương Lâm An", "trang": "49–51", "ten1": "Đường đi của lập luận", "order": ["Khẳng định sáng tạo độc đáo và những tác phẩm đầu tiên", "So sánh song thất lục bát với lục bát", "Nói về nhạc tính và thể loại ngâm khúc", "Nêu việc dùng thể thơ trong ca trù, văn tế, thơ", "Điểm qua sáng tác từ đầu thế kỉ XX", "Khẳng định sức gợi của thể thơ đến ngày nay"], "pairs": [["Thế kỉ XV – XVI", "khoảng thời gian thể thơ ra đời"], ["Lê Đức Mao", "tác giả Đại nghĩ bát giáp thưởng đào giải văn"], ["Ngâm khúc", "thể loại trữ tình phát huy nhạc tính"], ["Khóc Dương Khuê", "bài thơ của Nguyễn Khuyến"], ["Ai tư vãn", "khúc ngâm của Lê Ngọc Hân"], ["Ba mươi năm đời ta có Đảng", "tác phẩm của Tố Hữu"]], "quiz": [["Văn bản thuộc loại nào?", "Văn bản thông tin, nghị luận về một thể thơ", "Truyện ngắn", "Kịch", "Bài thơ", "Văn bản giới thiệu đặc điểm và giá trị của thể thơ."], ["Theo văn bản, song thất lục bát là sáng tạo của ai?", "Người Việt", "Người Trung Quốc", "Người Pháp", "Người Ấn Độ", "Đây là sáng tạo văn học độc đáo của người Việt."], ["Điểm khác lục bát căn bản là gì?", "Có thêm cặp câu song thất", "Không có vần", "Chỉ có 5 tiếng", "Không ngắt nhịp", "Cặp 7 tiếng làm nên khác biệt."], ["Một nhóm bốn câu song thất lục bát có mấy tiếng gieo vần?", "Bảy", "Hai", "Ba", "Mười hai", "Văn bản nêu 28 chữ có 7 tiếng gieo vần."], ["Ngâm khúc cực thịnh vào thời gian nào?", "Thế kỉ XVIII – XIX", "Thế kỉ X – XI", "Thế kỉ XIII", "Thế kỉ XXI", "Cung oán ngâm khúc, Ai tư vãn… ra đời thời này."], ["Ngày nay thể thơ này ra sao?", "Không còn thịnh hành nhưng vẫn gây ấn tượng", "Đã mất hẳn", "Phổ biến nhất", "Chỉ dùng trong kịch", "Ý kết của văn bản."]]}]};
+const $app=document.getElementById('app');
+let team='',sound=true,ac=null,timer=null,lit=0,total=0;
+const h=(tag,props={},...kids)=>{const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(props)){if(k==='on')e.onclick=v;else if(k==='class')e.className=v;else e.setAttribute(k,v)}
+  e.append(...kids.filter(x=>x!==null&&x!==undefined));return e};
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mix=a=>{let b=shuffle(a);if(a.length>1&&b.every((x,i)=>x===a[i]))b.push(b.shift());return b};
+function beep(freqs){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();
+  freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}}
+const good=()=>beep([523,659,784]),bad=()=>beep([220,165]);
+
+function screen(back,...kids){
+  clearInterval(timer);
+  const s=h('button',{class:'pill',on:()=>{sound=!sound;s.textContent=sound?'🔊 Âm thanh: bật':'🔇 Âm thanh: tắt'}},sound?'🔊 Âm thanh: bật':'🔇 Âm thanh: tắt');
+  const head=h('header',{},back?h('button',{class:'pill',on:back},'← Quay lại'):null,h('span',{class:'sp'}),team?h('span',{},'Đội: '+team):null,s);
+  $app.replaceChildren(head,...kids);scrollTo(0,0)}
+
+function home(){
+  const inp=h('input',{placeholder:'Tên đội, ví dụ: Tổ 1 (không bắt buộc)',maxlength:'30'});inp.value=team;
+  inp.oninput=()=>team=inp.value.trim();
+  screen(null,h('p',{class:'sub'},'Ngữ văn 9, tập 1 · Bài '+DATA.so),h('h1',{},DATA.ten),
+    h('p',{class:'sub'},'Mỗi câu đúng thắp thêm một đèn lồng.'),inp,h('h2',{},'Chọn văn bản'),
+    h('div',{class:'list'},...DATA.vb.map(v=>h('button',{class:'big',on:()=>levels(v)},v.ten,h('span',{class:'small'},v.tacgia+' · SGK trang '+v.trang)))))}
+
+function levels(v){
+  const L=[[v.ten1,'Xếp theo đúng thứ tự',()=>order(v)],['Ghép đôi','Nối thẻ với lời giải thích',()=>match(v)],['Hỏi nhanh','Trắc nghiệm, mỗi câu 20 giây',()=>quiz(v)]];
+  screen(home,h('h1',{},v.ten),h('p',{class:'sub'},v.tacgia),h('div',{class:'list'},...L.map(([t,d,f],i)=>h('button',{class:'big',on:f},'Màn '+(i+1)+': '+t,h('span',{class:'small'},d)))))}
+
+function frame(v,title,help,n,...kids){
+  lit=0;total=n;
+  const lan=h('div',{class:'lan','aria-label':'Đèn đã thắp'});
+  screen(()=>levels(v),h('h2',{},title),h('p',{class:'sub'},help),...kids,lan);
+  return ()=>{lit++;lan.textContent+='🏮'}}
+
+function finish(v,again){
+  const msg=lit===total?'Tuyệt vời! Trọn vẹn tất cả đèn!':lit>=total*.6?'Rất tốt! Đèn đã sáng gần hết!':'Đọc lại văn bản rồi thử lần nữa nhé!';
+  screen(()=>levels(v),h('div',{class:'center'},h('h2',{},v.ten),h('p',{},(team?'Đội '+team+' ':'Bạn ')+'đã thắp được'),h('div',{class:'score'},lit+'/'+total),h('h2',{},msg),
+    h('button',{class:'main',on:again},'Chơi lại'),' ',h('button',{on:()=>levels(v)},'Chọn màn khác')))}
+
+const nextBtn=(label,fn)=>{const b=h('button',{class:'main',on:fn},label);setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:'smooth'}),60);return b};
+
+function order(v){
+  const slots=h('div',{class:'list'}),pool=h('div',{class:'list'}),note=h('div',{class:'note'});
+  let at=0,miss=false;
+  const add=frame(v,v.ten1,'Bấm lần lượt các thẻ theo đúng thứ tự.',v.order.length,slots,note,pool);
+  mix(v.order).forEach(t=>{const b=h('button',{},t);b.onclick=()=>{
+    if(t===v.order[at]){good();if(!miss)add();note.textContent=miss?'Đúng rồi, nhưng bước này đã chọn sai nên không thắp đèn.':'Đúng rồi!';
+      miss=false;at++;b.remove();pool.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));slots.append(h('button',{class:'ok',disabled:''},at+'. '+t));
+      if(at===v.order.length)pool.append(nextBtn('Xem kết quả',()=>finish(v,()=>order(v))))}
+    else{miss=true;bad();b.classList.add('no');note.textContent='Chưa đúng, hãy thử thẻ khác nhé!'}};pool.append(b)})}
+
+function match(v){
+  const L=h('div',{class:'list'}),R=h('div',{class:'list'}),note=h('div',{class:'note'}),after=h('div',{});
+  let pick=null,n=0;const missed=new Set();
+  const add=frame(v,'Ghép đôi','Bấm một thẻ bên trái, rồi bấm lời giải thích đúng bên phải.',v.pairs.length,h('div',{class:'two'},L,R),note,after);
+  mix(v.pairs).forEach(p=>{const b=h('button',{},p[0]);b.onclick=()=>{L.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=[p,b]};L.append(b)});
+  mix(v.pairs).forEach(p=>{const b=h('button',{},p[1]);b.onclick=()=>{
+    if(!pick){note.textContent='Chọn một thẻ bên trái trước.';return}
+    if(pick[0]===p){good();if(!missed.has(p))add();for(const x of[b,pick[1]]){x.classList.remove('sel','no');x.classList.add('ok','done');x.disabled=true}
+      R.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));pick=null;note.textContent='Đúng rồi!';
+      if(++n===v.pairs.length)after.append(nextBtn('Xem kết quả',()=>finish(v,()=>match(v))))}
+    else{missed.add(pick[0]);bad();b.classList.add('no');note.textContent='Chưa khớp, thử lại nhé!'}};R.append(b)})}
+
+function quiz(v){
+  const list=shuffle(v.quiz);let i=0;
+  const bar=h('i'),sec=h('span'),qh=h('h2'),opts=h('div',{class:'list'}),fb=h('div',{class:'note'});
+  const add=frame(v,'Hỏi nhanh','Mỗi câu 20 giây.',list.length,sec,h('div',{class:'time'},bar),qh,opts,fb);
+  function show(){
+    const q=list[i],ans=q[1];let left=20;
+    qh.textContent=(i+1)+'/'+list.length+'. '+q[0];fb.replaceChildren();sec.textContent='⏱ 20 giây';bar.style.width='100%';
+    const end=chosen=>{clearInterval(timer);
+      [...opts.children].forEach(b=>{b.disabled=true;if(b.dataset.v===ans)b.classList.add('ok');else if(b===chosen)b.classList.add('no')});
+      const ok=chosen&&chosen.dataset.v===ans;if(ok){good();add()}else bad();
+      fb.append(h('p',{},(ok?'Đúng! ':chosen?'Chưa đúng. ':'Hết giờ. ')+q[5]),nextBtn(i+1<list.length?'Câu tiếp theo':'Xem kết quả',()=>{i++;i<list.length?show():finish(v,()=>quiz(v))}))};
+    opts.replaceChildren(...shuffle(q.slice(1,5)).map((o,k)=>{const b=h('button',{},'ABCD'[k]+'. '+o);b.dataset.v=o;b.onclick=()=>end(b);return b}));
+    clearInterval(timer);timer=setInterval(()=>{left--;sec.textContent='⏱ '+left+' giây';bar.style.width=left*5+'%';if(left<=0)end(null)},1000);
+    scrollTo(0,0)}
+  show()}
+
+home();
+</script>
+</body>
+</html>
