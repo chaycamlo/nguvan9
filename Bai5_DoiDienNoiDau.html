@@ -20,6 +20,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:2px solid rgba(255,255,2
 button:hover:not(:disabled){border-color:#ffd166}
 button:disabled{cursor:default}
 .pill{border-radius:99px;padding:6px 14px}
+a.pill{color:inherit;text-decoration:none;border:2px solid rgba(255,255,255,.22);background:rgba(0,0,0,.28)}
+a.pill:hover{border-color:#ffd166}
 .main{background:#ffd166;color:#2a1d00;border-color:#ffd166;font-weight:700;text-align:center}
 .list{display:grid;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
@@ -56,11 +58,13 @@ function beep(freqs){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}}
 const good=()=>beep([523,659,784]),bad=()=>beep([220,165]);
+const nextBtn=(label,fn)=>{const b=h('button',{class:'main',on:fn},label);setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:'smooth'}),60);return b};
+const homeBtn=()=>h('a',{class:'pill',href:'index.html',title:'Về màn hình khởi đầu','aria-label':'Về màn hình khởi đầu'},'🏠 Home');
 
 function screen(back,...kids){
   clearInterval(timer);
   const s=h('button',{class:'pill',on:()=>{sound=!sound;s.textContent=sound?'🔊 Âm thanh: bật':'🔇 Âm thanh: tắt'}},sound?'🔊 Âm thanh: bật':'🔇 Âm thanh: tắt');
-  const head=h('header',{},back?h('button',{class:'pill',on:back},'← Quay lại'):null,h('span',{class:'sp'}),team?h('span',{},'Đội: '+team):null,s);
+  const head=h('header',{},homeBtn(),back?h('button',{class:'pill',on:back},'← Quay lại'):null,h('span',{class:'sp'}),team?h('span',{},'Đội: '+team):null,s);
   $app.replaceChildren(head,...kids);scrollTo(0,0)}
 
 function home(){
@@ -85,7 +89,6 @@ function finish(v,again){
   screen(()=>levels(v),h('div',{class:'center'},h('h2',{},v.ten),h('p',{},(team?'Đội '+team+' ':'Bạn ')+'đã thắp được'),h('div',{class:'score'},lit+'/'+total),h('h2',{},msg),
     h('button',{class:'main',on:again},'Chơi lại'),' ',h('button',{on:()=>levels(v)},'Chọn màn khác')))}
 
-const nextBtn=(label,fn)=>{const b=h('button',{class:'main',on:fn},label);setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:'smooth'}),60);return b};
 
 function order(v){
   const slots=h('div',{class:'list'}),pool=h('div',{class:'list'}),note=h('div',{class:'note'});
